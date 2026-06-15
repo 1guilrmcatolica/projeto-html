@@ -1,0 +1,189 @@
+:root {
+  --cor-primaria: #1a3a5c;      /* Azul escuro — seriedade e confiança */
+  --cor-secundaria: #e8732a;    /* Laranja — a cor internacional do movimento */
+  --cor-fundo: #f5f0eb;         /* Bege claro — acolhimento */
+  --cor-texto: #2c2c2c;         /* Cinza quase preto */
+  --cor-branco: #ffffff;
+  --cor-destaque: #c0392b;      /* Vermelho — alertas e dados */
+  --fonte-titulo: 'Playfair Display', serif;
+  --fonte-corpo: 'Lato', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.7;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 5%;
+  background-color: var(--cor-primaria);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+nav ul { display: flex; gap: 2rem; list-style: none; }
+nav a { color: var(--cor-branco); text-decoration: none; font-weight: 700; letter-spacing: 0.05em; transition: color 0.3s; }
+nav a:hover { color: var(--cor-secundaria); }
+.nav-logo { color: var(--cor-secundaria); font-family: var(--fonte-titulo); font-size: 1.3rem; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--cor-primaria) 60%, var(--cor-secundaria));
+  color: white;
+  padding: 6rem 10%;
+  text-align: center;
+}
+.hero h1 { font-family: var(--fonte-titulo); font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+.hero p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+footer {
+  background-color: rgb(17, 17, 17);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 0rem;
+  font-size: 0.9rem;
+}
+
+.saiba-mais {
+  background-color: var(--cor-primaria);
+  padding: 4rem 10%;
+}
+
+.saiba-mais h2 {
+  color: var(--cor-branco);
+  border-left-color: var(--cor-secundaria);
+}
+
+.saiba-mais-subtitulo {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2rem;
+}
+
+/* CARDS DE LINK */
+.links-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1.4rem 1.8rem;
+  text-decoration: none;
+  color: var(--cor-branco);
+  transition: background 0.3s, transform 0.2s;
+}
+
+.link-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(6px); /* desliza levemente pra direita no hover */
+}
+
+.link-icone {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.link-info {
+  flex: 1;
+}
+
+.link-info h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+  color: var(--cor-branco);
+  border: none; /* remove border-left se herdado */
+  padding: 0;
+}
+
+.link-info p {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.link-url {
+  font-size: 0.78rem;
+  color: var(--cor-secundaria);
+  margin-top: 0.3rem;
+  display: block;
+}
+
+.link-seta {
+  font-size: 1.4rem;
+  opacity: 0.5;
+  flex-shrink: 0;
+  transition: opacity 0.3s;
+}
+
+.link-card:hover .link-seta {
+  opacity: 1;
+}
+
+.secao { padding: 4rem 10%; }
+.secao-escura { background-color: #e8e0d6; }
+.container { max-width: 900px; margin: 0 auto; }
+h2 { font-family: var(--fonte-titulo); color: var(--cor-primaria); font-size: 2rem; margin-bottom: 1.5rem; border-left: 5px solid var(--cor-secundaria); padding-left: 1rem; }
+p { margin-bottom: 1rem; font-size: 1.05rem; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  margin: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border-top: 4px solid var(--cor-secundaria);
+  transition: transform 0.3s;
+}
+
+.card:hover { transform: translateY(-6px); }
+.card-icone { font-size: 2.5rem; margin-bottom: 1rem; }
+.card h3 { font-family: var(--fonte-titulo); color: var(--cor-primaria); margin-bottom: 0.5rem; }
+
+.linha-com-foto {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+/* Na segunda seção, inverte a ordem (foto à esquerda) */
+.linha-com-foto.invertido { flex-direction: row-reverse; }
+
+.texto-lado { flex: 1; }
+.foto-lado { flex: 1; }
+
+.foto-redonda {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  object-fit: cover;
+  height: 320px;
+}
